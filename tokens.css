@@ -1,0 +1,141 @@
+/* ==========================================================================
+   VOWLINE DESIGN TOKENS
+   The single source of truth for colour, type, space, shape, motion and
+   interaction states. Loaded before styles.css; components in styles.css
+   reference these custom properties rather than raw values.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: paper surfaces -------------------------------------------- */
+  --color-paper: #f5f3f2; /* page */
+  --color-paper-raised: #fdfcfb; /* cards, dialogs, inputs */
+  --color-paper-sunk: #ece7ea; /* tables, stages, wells */
+  --color-ink: #2a2230; /* body text: 14.6:1 on paper */
+  --color-ink-soft: #5e5563; /* secondary text: 6.6:1 on paper */
+  --color-rule: #d8d0d5;
+  --color-rule-strong: #8f828c; /* control borders: 3:1+ on paper */
+
+  /* ---- Colour: the one accent -------------------------------------------- */
+  --color-plum: #4b1f4e; /* 12:1 on paper */
+  --color-plum-strong: #3a1640; /* hover */
+  --color-plum-deep: #2b0f30; /* press */
+  --color-plum-tint: #e9dfea; /* selected wash */
+  --color-on-plum: #fdfcfb;
+  --color-on-plum-soft: #dccbde; /* 8:1 on plum */
+
+  /* ---- Colour: states ----------------------------------------------------- */
+  --color-success: #2b6448;
+  --color-success-tint: #e1eee6;
+  --color-error: #9e2438;
+  --color-error-tint: #f6e1e5;
+  --color-warning: #7a5212;
+  --color-info: var(--color-plum);
+  --color-disabled-bg: #e4e0e2;
+  --color-disabled-ink: #6f6873;
+  --color-backdrop: rgb(42 34 48 / 0.55);
+
+  /* ---- Texture ------------------------------------------------------------ */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .19 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ---- Type: families ----------------------------------------------------- */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052,
+    "Book Antiqua", Georgia, serif;
+  --font-ui: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+
+  /* ---- Type: scale (major third, 1.25) ----------------------------------- */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: clamp(1.953rem, 1.6rem + 1.2vw, 2.441rem);
+  --step-5: clamp(2.441rem, 1.9rem + 2vw, 3.052rem);
+  --step-display: clamp(2.6rem, 1.3rem + 4.8vw, 5.6rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+
+  --leading-tight: 1.06;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+  --leading-serif: 1.65;
+  --tracking-tight: -0.015em;
+  --tracking-date: 0.14em;
+  --measure: 62ch;
+
+  /* ---- Space (4px base) --------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-section: clamp(4rem, 2.6rem + 5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --wrap: 76rem;
+  --header-height: 4.5rem;
+  --control-height: 2.875rem;
+  --target-min: 2.75rem; /* 44px touch target */
+
+  /* ---- Shape -------------------------------------------------------------- */
+  --radius-paper: 2px; /* stationery is crisp */
+  --radius-control: 3px; /* buttons, inputs, chips */
+  --radius-dialog: 8px;
+  --radius-stage: 14px; /* the preview table */
+  --radius-round: 999px;
+  --radius-arch: 12rem 12rem var(--radius-paper) var(--radius-paper);
+
+  /* ---- Borders & elevation ----------------------------------------------- */
+  --border-hair: 1px solid var(--color-rule);
+  --border-control: 1px solid var(--color-rule-strong);
+  --border-accent: 1px solid var(--color-plum);
+  --shadow-paper: 0 1px 1px rgb(42 34 48 / 0.06), 0 18px 34px -20px rgb(42 34 48 / 0.38);
+  --shadow-lifted: 0 2px 2px rgb(42 34 48 / 0.06), 0 26px 48px -22px rgb(42 34 48 / 0.45);
+  --shadow-dialog: 0 30px 80px -20px rgb(42 34 48 / 0.5);
+  --shadow-press: inset 0 2px 3px rgb(0 0 0 / 0.28);
+
+  /* ---- Motion ------------------------------------------------------------- */
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --dur-draw: 2400ms; /* the hero line, drawn once */
+  --dur-spin: 800ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+
+  /* ---- Focus ring --------------------------------------------------------- */
+  --focus-color: var(--color-plum);
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --focus-ring: var(--focus-width) solid var(--focus-color);
+
+  /* ---- Interaction states ------------------------------------------------ */
+  --state-hover-bg: var(--color-plum-strong);
+  --state-hover-wash: var(--color-plum-tint);
+  --state-press-bg: var(--color-plum-deep);
+  --state-press-shift: 1px;
+  --state-selected-bg: var(--color-plum-tint);
+  --state-selected-border: var(--color-plum);
+  --state-disabled-opacity: 0.55;
+  --state-loading-cursor: progress;
+  --state-error-border: var(--color-error);
+  --state-error-ring: 0 0 0 3px var(--color-error-tint);
+
+  /* ---- Layers ------------------------------------------------------------- */
+  --z-raised: 1;
+  --z-header: 10;
+  --z-skip: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-draw: 0ms;
+    --dur-spin: 0ms;
+  }
+}

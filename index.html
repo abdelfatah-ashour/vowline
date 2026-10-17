@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Vowline is a concept for digital wedding invitations: pick a style, add your day, share one link and collect replies."
+    />
+    <meta name="theme-color" content="#f5f3f2" />
+    <title>Vowline · Wedding invitations at one link (concept)</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath d='M2 18C12 18 14 4 21 4c6 0 6 10 0 10S17 4 27 4c6 0 7 14 11 14' fill='none' stroke='%234b1f4e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- Line-art sprite: every illustration on the page is drawn from these symbols. -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-mark" viewBox="0 0 40 24">
+        <path d="M2 18C12 18 14 4 21 4c6 0 6 10 0 10S17 4 27 4c6 0 7 14 11 14" />
+      </symbol>
+      <symbol id="i-sprig" viewBox="0 0 64 64">
+        <path d="M6 60C18 44 30 28 58 6" />
+        <path d="M16 47c-9-1-12-8-12-12 8 0 12 5 12 12Z" />
+        <path d="M16 47c2-9 9-12 13-11 0 8-5 12-13 11Z" />
+        <path d="M27 33c-8-2-10-9-10-13 7 1 11 6 10 13Z" />
+        <path d="M27 33c3-8 10-10 14-9-1 7-6 11-14 9Z" />
+        <path d="M39 20c-6-3-7-9-6-13 6 2 9 7 6 13Z" />
+        <path d="M39 20c4-6 10-7 13-5-2 6-7 8-13 5Z" />
+      </symbol>
+      <symbol id="i-fan" viewBox="0 0 120 44">
+        <path
+          d="M50 40H24M50.3 37.4 25.2 30.7M51.3 35 28.8 22M52.9 32.9 34.5 14.5M55 31.3 42 8.8M57.4 30.3 50.7 5.2M60 30V4M62.6 30.3 69.3 5.2M65 31.3 78 8.8M67.1 32.9 85.5 14.5M68.7 35 91.2 22M69.7 37.4 94.8 30.7M70 40h26"
+        />
+        <path d="M24 40a36 36 0 0 1 72 0M50 40a10 10 0 0 1 20 0M4 43h112" />
+      </symbol>
+      <symbol id="i-venue" viewBox="0 0 160 92">
+        <path d="M34 70V38l46-22 46 22v32" />
+        <path d="M44 38h72M80 16v22" />
+        <path d="M48 70V54a7 7 0 0 1 14 0v16M73 70V50a7 7 0 0 1 14 0v20M98 70V54a7 7 0 0 1 14 0v16" />
+        <path d="M14 70V58M146 70V58" />
+        <circle cx="14" cy="51" r="8" />
+        <circle cx="146" cy="51" r="8" />
+        <path d="M6 70h148M16 78h54M90 78h54M36 85h88" />
+      </symbol>
+      <symbol id="i-night" viewBox="0 0 160 40">
+        <path d="M118 8a12 12 0 1 0 12 17 10 10 0 0 1-12-17Z" />
+        <circle cx="22" cy="14" r="1.4" />
+        <circle cx="48" cy="28" r="1" />
+        <circle cx="70" cy="9" r="1.6" />
+        <circle cx="94" cy="24" r="1" />
+        <circle cx="146" cy="32" r="1.2" />
+        <circle cx="36" cy="34" r="0.8" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="#main" aria-label="Vowline, back to top">
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-mark" /></svg>
+          <span class="brand__word">Vowline</span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#styles">Styles</a>
+          <a href="#features">For guests</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <button class="button button--primary site-header__cta" type="button" data-create-invitation>
+          Create invitation
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero__text">
+          <h1 id="hero-title" class="hero__title">A wedding invitation that lives at one link.</h1>
+          <div class="hero__aside">
+            <p class="hero__lede">
+              Design the card, add every detail of the day and collect replies in one place. Guests
+              open it on any phone, with nothing to install.
+            </p>
+            <div class="hero__actions">
+              <button class="button button--primary" type="button" data-create-invitation>
+                Create invitation
+              </button>
+              <a class="text-link" href="#styles">See the five styles</a>
+            </div>
+            <p class="hero__note">Concept demo. Nothing you type here leaves this page.</p>
+          </div>
+        </div>
+
+        <figure
+          class="flatlay"
+          role="img"
+          aria-label="Illustrated invitation suite for Noor and Elliot: a save-the-date card, the main invitation and a reply card laid out on a table, joined by one drawn line."
+        >
+          <svg class="flatlay__line" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path
+              pathLength="1"
+              d="M-40 310C40 310 90 270 130 235c35-30 70-5 55 25-15 32-65 25-60-15 8-60 110-100 210-60 110 45 130 190 260 170 140-20 170-200 300-190 120 10 150 170 240 150 60-14 90-60 125-60"
+            />
+          </svg>
+
+          <div class="paper paper--save" aria-hidden="true">
+            <svg class="paper__sprig"><use href="#i-sprig" /></svg>
+            <p class="paper__kicker">Save the date</p>
+            <p class="paper__names">Noor &amp; Elliot</p>
+            <p class="paper__small">18.09.2027</p>
+          </div>
+
+          <div class="paper paper--invite" aria-hidden="true">
+            <p class="paper__small">Together with their families</p>
+            <p class="paper__names paper__names--large">Noor<span>&amp;</span>Elliot</p>
+            <p class="paper__small">request the pleasure of your company</p>
+            <svg class="paper__venue"><use href="#i-venue" /></svg>
+            <p class="paper__date">18 September 2027</p>
+            <p class="paper__small">The Glasshouse, Lake Arden</p>
+          </div>
+
+          <div class="paper paper--reply" aria-hidden="true">
+            <p class="paper__kicker">Kindly reply by 1 August</p>
+            <p class="paper__check"><span></span>Joyfully accepts</p>
+            <p class="paper__check"><span></span>Regretfully declines</p>
+            <p class="paper__rule"></p>
+            <p class="paper__small">Scan or tap the link</p>
+          </div>
+        </figure>
+      </section>
+
+      <section id="how" class="section how" aria-labelledby="how-title">
+        <div class="wrap">
+          <header class="section__head">
+            <h2 id="how-title">Three steps from idea to inbox</h2>
+            <p>Most couples finish their first draft over a cup of tea.</p>
+          </header>
+          <ol class="steps">
+            <li class="steps__item">
+              <h3>Pick a style and an ink</h3>
+              <p>Five card styles, eight ink colours. Switch as often as you like; your details stay put.</p>
+            </li>
+            <li class="steps__item">
+              <h3>Add your day</h3>
+              <p>Names, date, venue, timings, dress code and a map. Everything sits on one scrolling card.</p>
+            </li>
+            <li class="steps__item">
+              <h3>Share one link</h3>
+              <p>Send it by message or email, or print the QR code. Replies collect in your guest list.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="styles" class="section studio" aria-labelledby="styles-title">
+        <div class="wrap studio__grid">
+          <div class="studio__controls">
+            <h2 id="styles-title">Try a style on our sample couple</h2>
+            <p class="studio__intro">
+              Noor and Elliot are fictional. Change the style and ink, then put your own names on the
+              card.
+            </p>
+
+            <div class="choice-group" role="group" aria-labelledby="theme-label" data-theme-picker>
+              <p id="theme-label" class="choice-group__label">Invitation style</p>
+              <div class="choice-group__options">
+                <button class="chip" type="button" aria-pressed="true" data-theme-option="Letterpress">
+                  <span class="chip__sample chip__sample--letterpress" aria-hidden="true">Aa</span>Letterpress
+                </button>
+                <button class="chip" type="button" aria-pressed="false" data-theme-option="Botanical">
+                  <span class="chip__sample chip__sample--botanical" aria-hidden="true">Aa</span>Botanical
+                </button>
+                <button class="chip" type="button" aria-pressed="false" data-theme-option="Modernist">
+                  <span class="chip__sample chip__sample--modernist" aria-hidden="true">Aa</span>Modernist
+                </button>
+                <button class="chip" type="button" aria-pressed="false" data-theme-option="Deco">
+                  <span class="chip__sample chip__sample--deco" aria-hidden="true">Aa</span>Deco
+                </button>
+                <button class="chip" type="button" aria-pressed="false" data-theme-option="Moonlit">
+                  <span class="chip__sample chip__sample--moonlit" aria-hidden="true">Aa</span>Moonlit
+                </button>
+              </div>
+            </div>
+
+            <div class="choice-group" role="group" aria-labelledby="ink-label" data-palette-picker>
+              <p id="ink-label" class="choice-group__label">Ink colour</p>
+              <div class="choice-group__options choice-group__options--inks">
+                <button class="ink" type="button" aria-pressed="true" data-palette-option="Plum" data-ink="#4b1f4e" style="--swatch: #4b1f4e">
+                  <span class="ink__dot" aria-hidden="true"></span>Plum
+                </button>
+                <button class="ink" type="button" aria-pressed="false" data-palette-option="Sage" data-ink="#3f5e4a" style="--swatch: #3f5e4a">
+                  <span class="ink__dot" aria-hidden="true"></span>Sage
+                </button>
+                <button class="ink" type="button" aria-pressed="false" data-palette-option="Midnight" data-ink="#1f3354" style="--swatch: #1f3354">
+                  <span class="ink__dot" aria-hidden="true"></span>Midnight
+                </button>
+                <button class="ink" type="button" aria-pressed="false" data-palette-option="Rosewood" data-ink="#8a3b52" style="--swatch: #8a3b52">
+                  <span class="ink__dot" aria-hidden="true"></span>Rosewood
+                </button>
+                <button class="ink" type="button" aria-pressed="false" data-palette-option="Ochre" data-ink="#7a5212" style="--swatch: #7a5212">
+                  <span class="ink__dot" aria-hidden="true"></span>Ochre
+                </button>
+                <button class="ink" type="button" aria-pressed="false" data-palette-option="Slate" data-ink="#3e4a57" style="--swatch: #3e4a57">
+                  <span class="ink__dot" aria-hidden="true"></span>Slate
+                </button>
+                <button class="ink" type="button" aria-pressed="false" data-palette-option="Juniper" data-ink="#24534f" style="--swatch: #24534f">
+                  <span class="ink__dot" aria-hidden="true"></span>Juniper
+                </button>
+                <button class="ink" type="button" aria-pressed="false" data-palette-option="Heather" data-ink="#5c4670" style="--swatch: #5c4670">
+                  <span class="ink__dot" aria-hidden="true"></span>Heather
+                </button>
+              </div>
+            </div>
+
+            <div class="studio__actions">
+              <button class="button button--primary" type="button" data-create-invitation>
+                Create invitation
+              </button>
+              <button class="button button--quiet" type="button" data-open-rsvp>RSVP as a guest</button>
+            </div>
+          </div>
+
+          <div class="studio__stage">
+            <p class="studio__showing">
+              <span class="visually-hidden">Showing </span>
+              <span data-testid="preview-label" data-preview-label aria-live="polite">Letterpress · Plum</span>
+            </p>
+            <article
+              id="invitation-preview"
+              class="invite"
+              aria-label="Invitation preview"
+              data-theme="Letterpress"
+              data-palette="Plum"
+              style="--invite-ink: #4b1f4e"
+            >
+              <svg class="invite__ornament invite__ornament--sprig" aria-hidden="true"><use href="#i-sprig" /></svg>
+              <svg class="invite__ornament invite__ornament--sprig-end" aria-hidden="true"><use href="#i-sprig" /></svg>
+              <svg class="invite__ornament invite__ornament--fan" aria-hidden="true"><use href="#i-fan" /></svg>
+              <svg class="invite__ornament invite__ornament--night" aria-hidden="true"><use href="#i-night" /></svg>
+              <p class="invite__intro">Together with their families</p>
+              <p class="invite__names" data-testid="preview-names" data-preview-names>Noor &amp; Elliot</p>
+              <p class="invite__line">invite you to celebrate their wedding</p>
+              <p class="invite__date" data-testid="preview-date" data-preview-date>18 SEPTEMBER 2027</p>
+              <p class="invite__line">at four in the afternoon</p>
+              <svg class="invite__venue" aria-hidden="true"><use href="#i-venue" /></svg>
+              <p class="invite__place">The Glasshouse<br />Lake Arden</p>
+              <p class="invite__reply">Reply by 1 August</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section guests" aria-labelledby="features-title">
+        <div class="wrap">
+          <header class="section__head">
+            <h2 id="features-title">Everything guests ask, answered on the card</h2>
+            <p>Each question below becomes a section of your invitation, so the group chat stays quiet.</p>
+          </header>
+          <dl class="qa">
+            <div class="qa__row">
+              <dt>Where exactly is it?</dt>
+              <dd>A map and directions for the ceremony and the party, with parking and a taxi number.</dd>
+            </div>
+            <div class="qa__row">
+              <dt>What time should I arrive?</dt>
+              <dd>A running order for the day, shown in each guest's own time zone.</dd>
+            </div>
+            <div class="qa__row">
+              <dt>Can I bring someone?</dt>
+              <dd>Replies cover the whole household, with names, meal choices and dietary notes.</dd>
+            </div>
+            <div class="qa__row">
+              <dt>What should I wear?</dt>
+              <dd>Your dress code in your own words, plus a note on shoes if the lawn is soft.</dd>
+            </div>
+            <div class="qa__row">
+              <dt>Is there a gift list?</dt>
+              <dd>Link a registry or a honeymoon fund, or say plainly that you would rather not.</dd>
+            </div>
+            <div class="qa__row">
+              <dt>Where can I find the photos?</dt>
+              <dd>After the day, the same link opens a shared album guests can add to.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="pricing" class="section pricing" aria-labelledby="pricing-title">
+        <div class="wrap">
+          <header class="section__head">
+            <h2 id="pricing-title">Pay once per wedding</h2>
+            <p>
+              Concept prices in US dollars. No subscription: your page stays online until three months
+              after the day.
+            </p>
+          </header>
+          <ul class="plans">
+            <li class="plan">
+              <h3 class="plan__name">Notecard</h3>
+              <p class="plan__price"><span class="plan__amount">$24</span> one time</p>
+              <ul class="plan__list">
+                <li>Save-the-date card</li>
+                <li>Any style and ink</li>
+                <li>Countdown to the day</li>
+              </ul>
+              <button class="button button--quiet" type="button" data-create-invitation data-plan="Notecard">
+                Create with Notecard
+              </button>
+            </li>
+            <li class="plan">
+              <h3 class="plan__name">Classic</h3>
+              <p class="plan__price"><span class="plan__amount">$79</span> one time</p>
+              <ul class="plan__list">
+                <li>Full invitation and replies</li>
+                <li>Map, timings and dress code</li>
+                <li>Up to 150 guests</li>
+              </ul>
+              <button class="button button--quiet" type="button" data-create-invitation data-plan="Classic">
+                Create with Classic
+              </button>
+            </li>
+            <li class="plan plan--featured">
+              <p class="plan__badge">Chosen most often</p>
+              <h3 class="plan__name">Gathering</h3>
+              <p class="plan__price"><span class="plan__amount">$129</span> one time</p>
+              <ul class="plan__list">
+                <li>Everything in Classic</li>
+                <li>Unlimited guests</li>
+                <li>Reply reminders and shared album</li>
+              </ul>
+              <button class="button button--inverse" type="button" data-create-invitation data-plan="Gathering">
+                Create with Gathering
+              </button>
+            </li>
+            <li class="plan">
+              <h3 class="plan__name">Heirloom</h3>
+              <p class="plan__price"><span class="plan__amount">$249</span> one time</p>
+              <ul class="plan__list">
+                <li>Everything in Gathering</li>
+                <li>Printable place cards with QR codes</li>
+                <li>Keepsake book of replies, online for two years</li>
+              </ul>
+              <button class="button button--quiet" type="button" data-create-invitation data-plan="Heirloom">
+                Create with Heirloom
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="section faq" aria-labelledby="faq-title">
+        <div class="wrap faq__grid">
+          <header class="section__head">
+            <h2 id="faq-title">Questions couples ask</h2>
+          </header>
+          <div class="faq__list">
+            <details>
+              <summary>Do guests need to download anything?</summary>
+              <p>No. The invitation is a web page. It opens in any phone or computer browser.</p>
+            </details>
+            <details>
+              <summary>Can we change details after sending?</summary>
+              <p>Yes. Edits appear at the same link straight away, and you can flag a change to guests who already replied.</p>
+            </details>
+            <details>
+              <summary>Can one guest reply for their whole household?</summary>
+              <p>Yes. You decide how many seats each invitation holds; the guest fills in a name and meal for each.</p>
+            </details>
+            <details>
+              <summary>What happens to our page after the wedding?</summary>
+              <p>It turns into a thank-you page with the shared album, then goes offline when your plan ends.</p>
+            </details>
+            <details>
+              <summary>Is Vowline a real service?</summary>
+              <p>
+                Not yet. This is a concept demo: no accounts, payments or invitations are created, and
+                nothing you type is sent anywhere.
+              </p>
+            </details>
+
+            <form class="ask" aria-labelledby="ask-title" data-local-form>
+              <h3 id="ask-title">Ask a question</h3>
+              <label class="field">
+                <span class="field__label">Your question</span>
+                <textarea name="question" rows="3" required maxlength="500"></textarea>
+              </label>
+              <button class="button button--primary" type="submit">Send question</button>
+              <p class="status" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__line">Your guests are waiting for the link.</p>
+        <button class="button button--inverse" type="button" data-create-invitation>Create invitation</button>
+        <p class="site-footer__fine">
+          Vowline is a concept demo. The couple, prices and illustrations are fictional, and nothing you
+          enter is sent or saved.
+        </p>
+      </div>
+    </footer>
+
+    <dialog id="invitation-dialog" class="sheet" aria-labelledby="invitation-title">
+      <button class="sheet__close" type="button" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+      </button>
+      <h2 id="invitation-title" class="sheet__title" data-invitation-title>Your invitation</h2>
+      <form id="invitation-form" class="sheet__form" data-invitation-form>
+        <label class="field">
+          <span class="field__label">Your names</span>
+          <input name="names" required maxlength="60" autocomplete="off" value="Noor &amp; Elliot" />
+        </label>
+        <label class="field">
+          <span class="field__label">Wedding date</span>
+          <input name="date" type="date" required value="2027-09-18" />
+        </label>
+        <button class="button button--primary" type="submit">Update preview</button>
+        <p class="sheet__note">This only changes the preview on this page.</p>
+      </form>
+    </dialog>
+
+    <dialog id="rsvp-dialog" class="sheet" aria-labelledby="rsvp-title">
+      <button class="sheet__close" type="button" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+      </button>
+      <h2 id="rsvp-title" class="sheet__title">Reply to <span data-rsvp-couple>Noor &amp; Elliot</span></h2>
+      <form id="rsvp-form" class="sheet__form" data-rsvp-form>
+        <label class="field">
+          <span class="field__label">Your name</span>
+          <input name="name" required autocomplete="name" maxlength="80" />
+        </label>
+        <fieldset class="field field--choices">
+          <legend class="field__label">Will you be there?</legend>
+          <label class="radio"><input type="radio" name="attendance" value="accepts" required />Joyfully accepts</label>
+          <label class="radio"><input type="radio" name="attendance" value="declines" />Regretfully declines</label>
+        </fieldset>
+        <label class="field">
+          <span class="field__label">Guests in your party</span>
+          <select name="guests">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </label>
+        <button class="button button--primary" type="submit">Send reply</button>
+        <p class="status" role="status"></p>
+      </form>
+    </dialog>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
